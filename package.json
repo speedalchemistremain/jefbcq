@@ -1,0 +1,40 @@
+{
+  "name": "wire",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "News link resolver for traders: races eight lanes (tweet, your own subscription, direct fetch, reader, sibling outlets, primary filings, Wayback, archive.today) under a latency budget and streams article text, then a trading read. Telegram bot, web UI, HTTP API, CLI.",
+  "keywords": ["news", "trading", "telegram-bot", "llm", "paywall", "sec-edgar", "server-sent-events", "web-archive"],
+  "engines": {
+    "node": "^22.20.0 || >=24.5.0"
+  },
+  "bin": {
+    "wire": "./bin/wire.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "bot": "node telegram/bot.js",
+    "wire": "node bin/wire.js",
+    "test": "node --test --test-concurrency=4 \"test/**/*.test.js\"",
+    "doctor": "node bin/wire.js --doctor"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.12.1",
+    "node-html-parser": "^9.0.22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nirholas/wire.git"
+  },
+  "homepage": "https://github.com/nirholas/wire#readme",
+  "bugs": {
+    "url": "https://github.com/nirholas/wire/issues"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
+  }
+}
